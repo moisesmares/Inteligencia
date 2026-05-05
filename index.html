@@ -1,0 +1,144 @@
+<!-- INTELIGENCIA ARTIFICIAL
+     MARES MARTÍNEZ MOISÉS
+     RODRÍGUEZ ZAMORATE ALEJANDRO
+     VENANCIO MARTÍNEZ CÉSAR -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Busquedas IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div>
+        <!-- Titulo de página -->
+        <h1>Búsquedas en grafos</h1>
+      </div>
+      <div class="hero-badges">
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar card">
+        <section>
+          <div class="section-title">
+            <h2>Control</h2>
+            <span id="graphSummary">0 nodos · 0 aristas</span>
+          </div>
+          <div class="grid two">
+            <label>
+              <span>Inicio</span>
+              <input type="number" id="nodoInicio" min="1" value="1">
+            </label>
+            <label>
+              <span>Meta</span>
+              <input type="number" id="nodoFinal" min="1" value="12">
+            </label>
+          </div>
+          
+          <!-- Configuración inicial de la ruta, para escoger el sentido y el modo de edición (No se pidió pero se agregó) -->
+          <label>
+            <span>Sentido de la ruta</span>
+            <select id="sentido">
+              <option value="no">No dirigido</option>
+              <option value="si_dirigido">Dirigido</option>
+              <option value="horario">Dirigido horario</option>
+              <option value="antihorario">Dirigido antihorario</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Modo de edición</span>
+            <select id="modoEdicion">
+              <option value="mover">Mover nodos</option>
+              <option value="conectar">Conectar nodos</option>
+              <option value="eliminar">Eliminar aristas</option>
+            </select>
+          </label>
+        </section>
+
+        <section>
+          <!-- Sección para elegir la búsqueda deseada entre las opciones -->
+          <div class="section-title">
+            <h2>Algoritmos</h2>
+            <span>Heurística: distancia euclidiana</span>
+          </div>
+          <div class="stack">
+            <button data-alg="ancho">Búsqueda en ancho</button>
+            <button data-alg="profundidad">Búsqueda en profundidad</button>
+            <button data-alg="escalada">Escalada simple</button>
+            <button data-alg="maxpendiente">Escalada máxima pendiente</button>
+            <button data-alg="primero">Primero el mejor</button>
+          </div>
+        </section>
+
+        <section>
+          <!-- Opciones adicionales agregadas, especialmente para el grafo por si se quiere modificar el mismo -->
+          <div class="section-title">
+            <h2>Acciones</h2>
+          </div>
+          <div class="grid two">
+            <button id="btnAgregar">Agregar nodo</button>
+            <button id="btnReset">Cargar ejemplo</button>
+            <button id="btnLimpiar">Limpiar ruta</button>
+            <button id="btnAjustar">Autoacomodar</button>
+            <button id="btnGuardar">Guardar</button>
+            <button id="btnCargar">Cargar guardado</button>
+            <button id="btnExportar">Exportar JSON</button>
+            <button id="btnImportar">Importar JSON</button>
+          </div>
+          <input type="file" id="archivoGrafo" accept="application/json,.json" hidden>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>Estado</h2>
+            <span id="algorithmLabel">Sin algoritmo ejecutado</span>
+          </div>
+          <div class="status-panel" id="estadoMsg">Listo. Arrastra nodos o cambia a conectar para crear aristas.</div>
+          <div class="metrics">
+            <article>
+              <span>Ruta</span>
+              <strong id="metricRuta">-</strong>
+            </article>
+            <article>
+              <span>Visitados</span>
+              <strong id="metricVisitados">-</strong>
+            </article>
+            <article>
+              <span>Longitud</span>
+              <strong id="metricLongitud">-</strong>
+            </article>
+          </div>
+        </section>
+      </aside>
+
+      <section class="workspace card">
+        <div class="toolbar">
+          <div>
+            <h2>Mapa del grafo</h2>
+            <!-- Instrucciones adicionales -->
+            <p>Conectar: clic en un nodo y luego en otro. Eliminar: doble clic sobre la línea.</p>
+          </div>
+          <div class="legend">
+            <span><i class="legend-node normal"></i> Nodo</span>
+            <span><i class="legend-node selected"></i> Seleccionado</span>
+            <span><i class="legend-line route"></i> Ruta</span>
+          </div>
+        </div>
+        <canvas id="grafoCanvas" width="980" height="640"></canvas>
+        <!-- Esta linea muestra la ruta usada en números -->
+        <div class="route-box" id="recorridoDiv">La ruta aparecerá aquí.</div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
